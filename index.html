@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Notes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">✎</span><span>Notiva</span></div>
+      <button class="new-note" id="newNoteBtn">＋ New note</button>
+      <p class="side-label">YOUR SPACE</p>
+      <div class="side-hint">A little place for all your thoughts.</div>
+      <div class="storage-status"><span class="status-dot"></span> Saved on this device</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PERSONAL WORKSPACE</p>
+          <h1>Your notes</h1>
+        </div>
+        <div class="note-count" id="noteCount">0 notes</div>
+      </header>
+
+      <section class="workspace">
+        <div class="note-list-panel">
+          <div class="search-wrap">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Search your notes..." aria-label="Search notes">
+          </div>
+          <div id="noteList" class="note-list"></div>
+          <div id="emptyList" class="empty-list">
+            <div class="empty-icon">✧</div>
+            <strong>No notes yet</strong>
+            <p>Create your first note to get started.</p>
+          </div>
+        </div>
+
+        <section class="editor" aria-label="Note editor">
+          <div id="editorEmpty" class="editor-empty">
+            <div class="paper-icon">▤</div>
+            <h2>Your thoughts, in one place.</h2>
+            <p>Select a note or create a new one.</p>
+            <button class="new-note secondary" id="emptyNewBtn">＋ Create a note</button>
+          </div>
+
+          <div id="editorForm" class="editor-form hidden">
+            <div class="editor-actions">
+              <span id="saveStatus" class="save-status">All changes saved</span>
+              <div class="action-buttons">
+                <button class="icon-button" id="assistantToggleBtn" type="button" title="Check English spelling, grammar, and vocabulary">✦ <span>English</span> <span id="issueBadge" class="issue-badge hidden">0</span></button>
+                <button class="icon-button" id="exportBtn" type="button" title="Export note as PDF">⇩ <span>PDF</span></button>
+                <button class="icon-button danger" id="deleteBtn" type="button" title="Delete note">⌫ <span>Delete</span></button>
+              </div>
+            </div>
+            <input id="noteTitle" class="title-input" type="text" placeholder="Untitled note" maxlength="120" lang="en-US" spellcheck="true">
+            <div class="note-meta" id="noteDate"></div>
+            <textarea id="noteContent" placeholder="Start writing something..." lang="en-US" spellcheck="true"></textarea>
+
+            <section id="assistantPanel" class="assistant-panel hidden" aria-label="English Writing Assistant">
+              <div class="assistant-header">
+                <div class="assistant-title">✦ English Writing Assistant</div>
+                <div class="assistant-tabs" role="tablist">
+                  <button class="tab-btn active" type="button" data-tab="all">All</button>
+                  <button class="tab-btn" type="button" data-tab="spelling">Spelling</button>
+                  <button class="tab-btn" type="button" data-tab="grammar">Grammar</button>
+                  <button class="tab-btn" type="button" data-tab="vocabulary">Vocabulary</button>
+                </div>
+              </div>
+              <div class="assistant-toolbar">
+                <span id="assistantSummary" class="assistant-summary">Ready to check your writing.</span>
+                <button id="applyAllBtn" class="assistant-btn-sm hidden" type="button">Apply all fixes</button>
+              </div>
+              <div id="vocabLookupWrap" class="vocab-lookup hidden">
+                <input id="vocabSearchInput" type="search" placeholder="Look up stronger English words (e.g. good, make, very big)..." aria-label="Look up English vocabulary">
+              </div>
+              <div id="assistantList" class="assistant-list"></div>
+            </section>
+
+            <div class="editor-footer">
+              <span>Your note is saved automatically on this device.</span>
+              <span id="wordStats" class="word-stats">0 words</span>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="writing-assistant.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
