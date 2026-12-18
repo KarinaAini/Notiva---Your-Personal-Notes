@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en-US" data-theme="minimalis">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +11,20 @@
     <aside class="sidebar">
       <div class="brand"><span class="brand-mark">✎</span><span>Notiva</span></div>
       <button class="new-note" id="newNoteBtn">＋ New note</button>
+      <section class="theme-settings" aria-label="Appearance settings">
+        <button class="theme-settings-toggle" id="themeSettingsToggle" type="button" aria-expanded="false" aria-controls="themeSettingsPanel">
+          <span class="theme-settings-icon">◐</span><span>Appearance</span><span class="theme-chevron">⌄</span>
+        </button>
+        <div class="theme-settings-panel hidden" id="themeSettingsPanel">
+          <p class="theme-settings-label">COLOR THEME</p>
+          <div class="theme-options" role="group" aria-label="Choose color theme">
+            <button class="theme-option" type="button" data-theme-choice="minimalis" aria-pressed="true"><span class="theme-swatch swatch-minimalis"></span><span>Minimalis</span></button>
+            <button class="theme-option" type="button" data-theme-choice="dark" aria-pressed="false"><span class="theme-swatch swatch-dark"></span><span>Dark</span></button>
+            <button class="theme-option" type="button" data-theme-choice="alam" aria-pressed="false"><span class="theme-swatch swatch-alam"></span><span>Alam</span></button>
+          </div>
+          <p class="theme-settings-hint">Your choice is saved automatically on this device.</p>
+        </div>
+      </section>
       <p class="side-label">YOUR SPACE</p>
       <div class="side-hint">A little place for all your thoughts.</div>
       <div class="storage-status"><span class="status-dot"></span> Saved on this device</div>

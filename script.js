@@ -9,6 +9,47 @@ let assistantTab = 'all';
 let currentIssues = [];
 
 const $ = (id) => document.getElementById(id);
+
+// Theme preferences: Minimalis, Dark, and Alam.
+const THEME_STORAGE_KEY = 'notiva-theme';
+const AVAILABLE_THEMES = ['minimalis', 'dark', 'alam'];
+
+function applyTheme(theme, persist = true) {
+  const selectedTheme = AVAILABLE_THEMES.includes(theme) ? theme : 'minimalis';
+  document.documentElement.dataset.theme = selectedTheme;
+  document.querySelectorAll('[data-theme-choice]').forEach((button) => {
+    const isSelected = button.dataset.themeChoice === selectedTheme;
+    button.classList.toggle('selected', isSelected);
+    button.setAttribute('aria-pressed', String(isSelected));
+  });
+  if (persist) {
+    try { localStorage.setItem(THEME_STORAGE_KEY, selectedTheme); }
+    catch (error) { console.warn('Theme preference could not be saved.', error); }
+  }
+}
+
+function initThemeSettings() {
+  let savedTheme = 'minimalis';
+  try { savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'minimalis'; }
+  catch (error) { console.warn('Theme preference could not be loaded.', error); }
+  applyTheme(savedTheme, false);
+
+  const toggle = $('themeSettingsToggle');
+  const panel = $('themeSettingsPanel');
+  if (!toggle || !panel) return;
+
+  toggle.addEventListener('click', () => {
+    const willOpen = panel.classList.contains('hidden');
+    panel.classList.toggle('hidden', !willOpen);
+    toggle.setAttribute('aria-expanded', String(willOpen));
+    toggle.classList.toggle('is-open', willOpen);
+  });
+
+  document.querySelectorAll('[data-theme-choice]').forEach((button) => {
+    button.addEventListener('click', () => applyTheme(button.dataset.themeChoice));
+  });
+}
+
 const noteList = $('noteList');
 const emptyList = $('emptyList');
 const editorEmpty = $('editorEmpty');
@@ -452,6 +493,7 @@ function toggleAssistant() {
 }
 
 async function init() {
+  initThemeSettings();
   try {
     db = await openDatabase();
     notes = await getAllNotes();
